@@ -1,5 +1,9 @@
 # mcp-trace
 
+[![ci](https://github.com/froggychips/mcp-trace/actions/workflows/ci.yml/badge.svg)](https://github.com/froggychips/mcp-trace/actions/workflows/ci.yml)
+[![node](https://img.shields.io/badge/node-%E2%89%A522-brightgreen)](https://nodejs.org/)
+[![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+
 Stdio MITM proxy that logs JSON-RPC traffic between an MCP client (Claude Code, any other MCP host) and an MCP server to a local SQLite file. Sister project to [mcp-skills-vault](https://github.com/froggychips/mcp-skills-vault) — vault answers *what to install safely*, trace answers *what is it actually doing after install*.
 
 Zero npm dependencies. Node 22+ built-ins only (`node:sqlite`, `node:child_process`, `node:readline`).
@@ -149,6 +153,14 @@ The DB opens in WAL mode so multiple proxied servers can write concurrently. You
 - HTTP transport
 - Per-tool body redaction policies (capture some methods' bodies, not others)
 - A `tail` subcommand for live streaming
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for local dev, schema-change policy, and the privacy review checklist that PRs touching body capture must include.
+
+## Security
+
+See [SECURITY.md](./SECURITY.md) for the threat model and private reporting channels. Don't open public issues for privacy regressions.
 
 ## License
 

@@ -1,0 +1,37 @@
+name: ci
+
+# Two responsibilities:
+#   unit-tests — node --test on every PR and every push to main.
+#                Matrix on Node 22 (minimum supported; node:sqlite still
+#                experimental) and Node 24 (next-most-recent LTS-track).
+#                Node 25+ ships node:sqlite stable by default but the
+#                GitHub-hosted runners don't carry it yet.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: node --test
+        # node:sqlite is experimental on 22/24, stable on 25+.
+        # The --experimental-sqlite flag is a no-op on 25+ but required
+        # on the matrix versions, so we pass it unconditionally.
+        # Bash expands the glob into a file list before node sees it;
+        # node --test doesn't glob-expand quoted patterns itself.
+        run: node --experimental-sqlite --test tests/*.test.cjs
