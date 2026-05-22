@@ -4,6 +4,8 @@
 [![node](https://img.shields.io/badge/node-%E2%89%A522-brightgreen)](https://nodejs.org/)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
+**Homepage:** [mcp.froggychips.xyz](https://mcp.froggychips.xyz)
+
 Stdio MITM proxy that logs JSON-RPC traffic between an MCP client (Claude Code, any other MCP host) and an MCP server to a local SQLite file. Sister project to [mcp-skills-vault](https://github.com/froggychips/mcp-skills-vault) — vault answers *what to install safely*, trace answers *what is it actually doing after install*.
 
 Zero npm dependencies. Node 22+ built-ins only (`node:sqlite`, `node:child_process`, `node:readline`).
