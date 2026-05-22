@@ -1,0 +1,14 @@
+{
+  "name": "mcp-trace",
+  "version": "0.1.0",
+  "description": "Stdio MITM proxy that logs JSON-RPC traffic between an MCP client and server to local SQLite.",
+  "bin": { "mcp-trace": "bin/mcp-trace.cjs" },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  },
+  "engines": { "node": ">=22" },
+  "license": "MIT",
+  "author": "froggychips <big@froggychips.xyz>",
+  "repository": { "type": "git", "url": "https://github.com/froggychips/mcp-trace.git" },
+  "files": ["bin", "src", "LICENSE", "README.md", "PHILOSOPHY.md"]
+}

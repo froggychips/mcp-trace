@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.mcp-trace/
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+/tmp/
