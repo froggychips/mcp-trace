@@ -97,6 +97,7 @@ A PR that fails any of these will not merge, even if the unit tests are green.
 - **Zero dependencies.** Node built-ins only (`node:sqlite`, `node:child_process`, `node:readline`, `node:fs`, `node:path`, `node:os`, `node:test`). Adding an npm dependency is a separate discussion before the PR — open an issue first.
 - **CommonJS, not ESM.** Files are `.cjs`. The CLI ships as a single-file-per-command layout under `src/`. ESM migration is a separate (post-1.0) discussion.
 - **`'use strict';`** at the top of every source file.
+- **`src/mcp_stdio.cjs` is vendored.** It's the shared JSON-RPC wire layer (`LineSplitter` / `parseFrame` / `Correlator`), kept byte-identical with the copy in [mcp-skills-vault](https://github.com/froggychips/mcp-skills-vault) (`mcp-ecosystem-intelligence/scripts/lib/mcp_stdio.cjs`). Edit it there and re-copy, or copy here and port back — don't let the two drift. `src/jsonrpc.cjs` just re-exports from it.
 - **One feature per PR.** A feature plus a refactor in the same PR is two PRs.
 - **Tests live in `tests/*.test.cjs`.** Use `node:test` and `node:assert/strict`. No test framework.
 - **Conventional Commits** for PR titles and squash-merge messages: `feat:` → minor bump, `fix:` → patch, `BREAKING CHANGE:` in the body → major. The `release` workflow reads these.
